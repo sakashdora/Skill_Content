@@ -1,0 +1,39 @@
+{
+  "name": "content-strategy",
+  "description": "Rank audience-specific concepts and select an execution plan.",
+  "stage": "strategy",
+  "dependencies": [
+    "profile",
+    "research",
+    "expertise",
+    "assets"
+  ],
+  "settings": [
+    "topic",
+    "platform",
+    "format",
+    "objective",
+    "duration"
+  ],
+  "command": "python content.py skill examples/workshop strategy",
+  "output_schema": {
+    "title": "strategy",
+    "type": "object",
+    "properties": {
+      "ideas": {
+        "type": "array"
+      },
+      "selected": {
+        "type": "object"
+      },
+      "format": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "ideas",
+      "selected",
+      "format"
+    ]
+  }
+}

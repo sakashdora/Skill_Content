@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studio project configuration",
+  "type": "object",
+  "properties": {
+    "creator": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "niche": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "profile_url": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "profile_feed": {
+      "type": "string"
+    },
+    "visual_style": {
+      "type": "string"
+    },
+    "font": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "string"
+    },
+    "voice_file": {
+      "type": "string"
+    },
+    "music_file": {
+      "type": "string"
+    },
+    "sfx_file": {
+      "type": "string"
+    },
+    "rights_file": {
+      "type": "string"
+    },
+    "output_directory": {
+      "type": "string"
+    },
+    "quality_review": {
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "enum": [
+        "9:16",
+        "16:9",
+        "4:5",
+        "1:1"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "automatic",
+        "assisted",
+        "manual",
+        "script-only",
+        "edit-only",
+        "audio-first",
+        "faceless",
+        "batch"
+      ]
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 86400
+    },
+    "budget_usd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "max_revisions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "quality_threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "footage_dim": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "required_reviews": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "export_formats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_feeds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "export_ratios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand_colors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "folders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "tts": {
+      "type": "boolean"
+    },
+    "analyze_media": {
+      "type": "boolean"
+    },
+    "burn_captions": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

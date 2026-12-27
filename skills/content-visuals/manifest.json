@@ -1,0 +1,35 @@
+{
+  "name": "content-visuals",
+  "description": "Select cleared visuals and generate original scene graphics.",
+  "stage": "visuals",
+  "dependencies": [
+    "assets",
+    "script",
+    "direction"
+  ],
+  "settings": [
+    "brand_colors",
+    "providers.visuals"
+  ],
+  "command": "python content.py skill examples/workshop visuals",
+  "output_schema": {
+    "title": "visuals",
+    "type": "object",
+    "properties": {
+      "scenes": {
+        "type": "array"
+      },
+      "palette": {
+        "type": "array"
+      },
+      "usage": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "scenes",
+      "palette",
+      "usage"
+    ]
+  }
+}

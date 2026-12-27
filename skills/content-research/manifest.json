@@ -1,0 +1,27 @@
+{
+  "name": "content-research",
+  "description": "Collect attributable evidence and distinguish dated observations from editorial ideas.",
+  "stage": "research",
+  "dependencies": [],
+  "settings": [
+    "research_feeds",
+    "research_window_days"
+  ],
+  "command": "python content.py skill examples/workshop research",
+  "output_schema": {
+    "title": "research",
+    "type": "object",
+    "properties": {
+      "sources": {
+        "type": "array"
+      },
+      "issues": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "sources",
+      "issues"
+    ]
+  }
+}

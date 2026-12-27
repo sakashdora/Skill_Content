@@ -1,0 +1,59 @@
+{
+  "name": "content-edit",
+  "description": "Assemble and render the preview, cover and format-specific media.",
+  "stage": "edit",
+  "dependencies": [
+    "audio",
+    "visuals",
+    "motion",
+    "captions",
+    "script"
+  ],
+  "settings": [
+    "render_threads",
+    "editing_intensity",
+    "footage_dim",
+    "burn_captions"
+  ],
+  "command": "python content.py skill examples/workshop edit",
+  "output_schema": {
+    "title": "edit",
+    "type": "object",
+    "properties": {
+      "preview": {
+        "type": "string"
+      },
+      "cover": {
+        "type": "string"
+      },
+      "width": {
+        "type": "integer"
+      },
+      "height": {
+        "type": "integer"
+      },
+      "fps": {
+        "type": "number"
+      },
+      "duration": {
+        "type": "number"
+      },
+      "frames": {
+        "type": "integer"
+      },
+      "used_assets": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "preview",
+      "cover",
+      "width",
+      "height",
+      "fps",
+      "duration",
+      "frames",
+      "used_assets"
+    ]
+  }
+}

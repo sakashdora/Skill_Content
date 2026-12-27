@@ -1,0 +1,24 @@
+{
+  "name": "content-orchestrator",
+  "description": "Coordinate local content production, versioned checkpoints and human decisions.",
+  "stage": "orchestrator",
+  "dependencies": [],
+  "settings": [
+    "mode",
+    "budget_usd",
+    "max_revisions"
+  ],
+  "command": "python content.py produce examples/workshop",
+  "output_schema": {
+    "title": "Review status",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  }
+}

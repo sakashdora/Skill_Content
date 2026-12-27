@@ -1,0 +1,34 @@
+{
+  "creator": "Field Notes",
+  "topic": "Framing a harbor illustration",
+  "audience": "First-time sketchbook artists",
+  "objective": "educate",
+  "platform": "instagram",
+  "format": "reel",
+  "mode": "automatic",
+  "language": "en",
+  "duration": 14,
+  "aspect_ratio": "9:16",
+  "fps": 24,
+  "brand_colors": [
+    "#17283C",
+    "#F5CB70",
+    "#F6F4ED"
+  ],
+  "folders": {
+    "footage": "raw/footage",
+    "audio": "raw/audio",
+    "references": "references"
+  },
+  "quality_threshold": 80,
+  "max_revisions": 2,
+  "budget_usd": 0,
+  "providers": {},
+  "export_formats": [
+    "mp4"
+  ],
+  "required_reviews": [],
+  "width": 540,
+  "height": 960,
+  "footage_dim": 0
+}

@@ -1,0 +1,29 @@
+{
+  "name": "content-assets",
+  "description": "Inventory source files, inspect media streams and record rights and duplicates.",
+  "stage": "assets",
+  "dependencies": [],
+  "settings": [
+    "folders",
+    "rights_file",
+    "analyze_media",
+    "whisper_model"
+  ],
+  "command": "python content.py skill examples/workshop assets",
+  "output_schema": {
+    "title": "assets",
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array"
+      },
+      "duplicates": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "items",
+      "duplicates"
+    ]
+  }
+}

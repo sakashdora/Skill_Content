@@ -1,0 +1,42 @@
+{
+  "name": "content-audio",
+  "description": "Prepare synchronized audio from authorized recordings or configured voice synthesis.",
+  "stage": "audio",
+  "dependencies": [
+    "assets",
+    "script"
+  ],
+  "settings": [
+    "voice_file",
+    "music_file",
+    "sfx_file",
+    "sfx_at",
+    "tts",
+    "voice"
+  ],
+  "command": "python content.py skill examples/workshop audio",
+  "output_schema": {
+    "title": "audio",
+    "type": "object",
+    "properties": {
+      "duration": {
+        "type": "number"
+      },
+      "has_audio": {
+        "type": "boolean"
+      },
+      "used_assets": {
+        "type": "array"
+      },
+      "cues": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "duration",
+      "has_audio",
+      "used_assets",
+      "cues"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "One harbor, two frames",
+  "topic": "framing a harbor illustration",
+  "audience": "first-time sketchbook artists",
+  "pillar": "Framing studies",
+  "opening_text": "One harbor, two frames",
+  "hooks": [
+    {
+      "category": "demonstration",
+      "line": "Frame this harbor two ways.",
+      "payoff": "Choose which sketch to draw first."
+    }
+  ],
+  "steps": [
+    {
+      "spoken": "Start wide. Leave the pier and the rooftops in view.",
+      "text": "Keep the shoreline",
+      "visual": "wide harbor shoreline"
+    },
+    {
+      "spoken": "Now crop around the sail. Let the boat fill the window.",
+      "text": "Follow the sail",
+      "visual": "close sail boat detail"
+    }
+  ],
+  "cta": "Which frame would you sketch?",
+  "caption": "Try this framing study in your sketchbook. Keep the shoreline in one sketch and crop to the sail in the other. Which would you draw first?"
+}
