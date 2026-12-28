@@ -1,31 +1,17 @@
 {
-  "creator": "Independent studio",
+  "creator": "Independent creator",
   "topic": "",
   "audience": "",
-  "objective": "educate",
-  "platform": "auto",
-  "format": "auto",
-  "mode": "automatic",
+  "platform": "instagram",
   "language": "en",
-  "duration": 20,
-  "aspect_ratio": "9:16",
-  "fps": 24,
-  "brand_colors": [
-    "#17283C",
-    "#F5CB70",
-    "#F6F4ED"
-  ],
-  "folders": {
-    "footage": "raw/footage",
-    "audio": "raw/audio",
-    "references": "references"
+  "duration": 30,
+  "days": 2,
+  "preferences": {
+    "include": [],
+    "avoid": []
   },
-  "quality_threshold": 80,
-  "max_revisions": 2,
-  "budget_usd": 0,
-  "providers": {},
-  "export_formats": [
-    "mp4"
-  ],
-  "required_reviews": []
+  "research_feeds": [],
+  "folders": {
+    "references": "references"
+  }
 }

@@ -1,34 +1,8 @@
 {
   "name": "content-hooks",
-  "description": "Compare opening lines against the promised payoff.",
-  "stage": "hooks",
+  "description": "Write distinct opening options and choose a promise the script fulfills.",
   "dependencies": [
-    "strategy",
-    "expertise"
+    "strategy"
   ],
-  "settings": [
-    "inputs/brief.json hooks",
-    "payoff"
-  ],
-  "command": "python content.py skill examples/workshop hooks",
-  "output_schema": {
-    "title": "hooks",
-    "type": "object",
-    "properties": {
-      "selected": {
-        "type": "object"
-      },
-      "variations": {
-        "type": "array"
-      },
-      "by_concept": {
-        "type": "object"
-      }
-    },
-    "required": [
-      "selected",
-      "variations",
-      "by_concept"
-    ]
-  }
+  "instructions": "content-hooks/SKILL.md"
 }

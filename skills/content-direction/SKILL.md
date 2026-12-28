@@ -1,20 +1,8 @@
 ---
 name: content-direction
-description: Translate the script and reference materials into a storyboard and shot list.
+description: Analyze reference videos and propose an original design and editing style in words.
 ---
 
 # Direction
 
-Inspect frame samples and reference notes. Record original compositions and shot requirements alongside the script.
-
-## Execution
-
-From the repository root, run `python content.py skill examples/workshop direction`. Replace `examples/workshop` with the creator's project directory. The CLI resolves dependencies and reads project.json. Dependencies are script, profile, assets. Configuration and inputs used here include folders.references, font, brand_colors.
-
-## Output and validation
-
-The command returns structured JSON. Consult [the manifest](manifest.json) for required output fields. The checkpoint records the stage directory and SHA-256 digest of every emitted file. In a fresh project, resolve a reported input or media failure and use the same command to resume. Inspect the latest event with `python content.py status examples/workshop`.
-
-## Tools and tests
-
-Use Python 3.11+ and FFmpeg with ffprobe for the full demonstration. Read [the operating guide](../../README.md) and [the stage reference](../../docs/creative.md) for stage-specific requirements. Run `python -m unittest discover -s tests -p test_runtime.py -v` to exercise this skill's contract against real demo inputs.
+Review the authorized video with a video-capable tool when available. Document timestamped observations about framing, opening, cut rhythm, text placement and sound. If only metadata, a transcript or sampled colors are available, identify precisely what was observed. Record observations on the topic card in reference_observations, including filenames and timestamps. Then propose a distinct composition, typography, palette, pacing, on-screen treatment and transitions that serve this topic. Write the proposal into visual_direction and pacing, and tailor each step.visual. Do not copy reference dialogue, graphics or signature sequences. Deliver text only.

@@ -1,0 +1,9 @@
+{
+  "name": "content-copy",
+  "description": "Write platform-specific posting messages, calls to action and relevant tags.",
+  "dependencies": [
+    "script",
+    "profile"
+  ],
+  "instructions": "content-copy/SKILL.md"
+}

@@ -1,39 +1,9 @@
 {
   "name": "content-strategy",
-  "description": "Rank audience-specific concepts and select an execution plan.",
-  "stage": "strategy",
+  "description": "Rank distinct daily topics against creator preferences and prior posts.",
   "dependencies": [
     "profile",
-    "research",
-    "expertise",
-    "assets"
+    "research"
   ],
-  "settings": [
-    "topic",
-    "platform",
-    "format",
-    "objective",
-    "duration"
-  ],
-  "command": "python content.py skill examples/workshop strategy",
-  "output_schema": {
-    "title": "strategy",
-    "type": "object",
-    "properties": {
-      "ideas": {
-        "type": "array"
-      },
-      "selected": {
-        "type": "object"
-      },
-      "format": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "ideas",
-      "selected",
-      "format"
-    ]
-  }
+  "instructions": "content-strategy/SKILL.md"
 }

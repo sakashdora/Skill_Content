@@ -1,0 +1,101 @@
+[
+  {
+    "title": "One harbor, two frames",
+    "topic": "Choosing a crop for a harbor sketch",
+    "pillar": "Framing studies",
+    "source_ids": [
+      "original-study"
+    ],
+    "problem": "A wide view gives you the whole harbor. But what should lead the sketch?",
+    "message": "Change the frame before you change the drawing.",
+    "hooks": [
+      {
+        "category": "demonstration",
+        "line": "Watch the sail move without moving the boat.",
+        "payoff": "See how changing the crop changes the focal point."
+      },
+      {
+        "category": "question-based",
+        "line": "Same harbor. Which frame would you draw?",
+        "payoff": "Compare two compositions before committing to ink."
+      }
+    ],
+    "steps": [
+      {
+        "spoken": "In the wide frame, follow the shore from the pier to the rooftops.",
+        "text": "Follow the shoreline",
+        "visual": "Outline the shoreline on the wide study.",
+        "source_ids": [
+          "original-study"
+        ]
+      },
+      {
+        "spoken": "Bring the frame in around the sail. Now the roofline leaves the picture and the boat gets the page.",
+        "text": "Bring the sail forward",
+        "visual": "Place a paper window over the same drawing.",
+        "source_ids": [
+          "original-study"
+        ]
+      }
+    ],
+    "storyline": [
+      "Open on the unchanged boat.",
+      "Follow the wide shoreline, then crop to the sail.",
+      "Invite the viewer to choose a composition."
+    ],
+    "visual_direction": "Use a wide paper panel above a square detail. Slide a hand-cut paper window across the wide study, then hold both thumbnails still.",
+    "cta": "Which belongs in your sketchbook: shoreline or sail?",
+    "caption": "One sketch, two decisions. Leave the shoreline in for a wide study, or crop to the sail for a quieter page. Which would you draw?",
+    "hashtag_topics": [
+      "Sketchbook practice",
+      "Composition study",
+      "Harbor sketch"
+    ]
+  },
+  {
+    "title": "Find the first mark",
+    "topic": "Choosing the first mark in a thumbnail sketch",
+    "pillar": "Sketchbook exercises",
+    "source_ids": [
+      "thumbnail-exercise"
+    ],
+    "problem": "An empty thumbnail has room for everything. Give it one job.",
+    "hooks": [
+      {
+        "category": "demonstration",
+        "line": "Try starting your sketch with a shadow.",
+        "payoff": "Use one dark shape to anchor a small composition."
+      },
+      {
+        "category": "question-based",
+        "line": "Where would your pencil land first?",
+        "payoff": "Decide which shape to place before adding details."
+      }
+    ],
+    "steps": [
+      {
+        "spoken": "Draw two tiny boxes. In the first, trace the object’s outline. In the second, place only its largest shadow.",
+        "text": "Outline or shadow?",
+        "visual": "Draw both boxes on the same page, with the same object beside them."
+      },
+      {
+        "spoken": "Cover the object. Look at the boxes from an arm’s length and circle the one you can read first.",
+        "text": "Compare at arm’s length",
+        "visual": "Pull back and circle one thumbnail."
+      }
+    ],
+    "storyline": [
+      "Start with an unexpected first mark.",
+      "Compare a contour-led thumbnail with a shadow-led one.",
+      "Choose the clearer starting point."
+    ],
+    "visual_direction": "Use an overhead paper study with two small panels. Reserve the darkest ink for the shadow and leave the final comparison free of labels.",
+    "cta": "Which did you read first: the edge or the shadow?",
+    "caption": "A two-box sketchbook exercise for your next warm-up. Try one outline and one shadow, then step back. Which box reads first?",
+    "hashtag_topics": [
+      "Thumbnail sketch",
+      "Sketchbook warmup",
+      "Drawing practice"
+    ]
+  }
+]

@@ -1,413 +1,91 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$defs": {
-    "orchestrator": {
-      "title": "Review status",
-      "type": "object",
-      "properties": {
-        "status": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "status"
-      ]
+  "title": "Daily editorial calendar",
+  "type": "object",
+  "required": [
+    "creator",
+    "days",
+    "references",
+    "research_issues"
+  ],
+  "properties": {
+    "creator": {
+      "type": "string"
     },
-    "profile": {
-      "title": "profile",
-      "type": "object",
-      "properties": {
-        "brand": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "brand"
-      ]
+    "references": {
+      "type": "array"
     },
-    "assets": {
-      "title": "assets",
-      "type": "object",
-      "properties": {
-        "items": {
-          "type": "array"
-        },
-        "duplicates": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "items",
-        "duplicates"
-      ]
+    "research_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
-    "research": {
-      "title": "research",
-      "type": "object",
-      "properties": {
-        "sources": {
-          "type": "array"
-        },
-        "issues": {
-          "type": "array"
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "day",
+          "topic",
+          "research",
+          "hooks",
+          "selected_hook",
+          "storyline",
+          "scenes",
+          "design",
+          "posting"
+        ],
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "topic": {
+            "type": "string"
+          },
+          "research": {
+            "type": "array"
+          },
+          "hooks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "storyline": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scenes": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "spoken",
+                "start",
+                "end",
+                "visual",
+                "text"
+              ]
+            }
+          },
+          "posting": {
+            "type": "object",
+            "required": [
+              "platform",
+              "message",
+              "tags",
+              "cta"
+            ]
+          }
         }
-      },
-      "required": [
-        "sources",
-        "issues"
-      ]
-    },
-    "expertise": {
-      "title": "expertise",
-      "type": "object",
-      "properties": {
-        "brief": {
-          "type": "object"
-        },
-        "claims": {
-          "type": "array"
-        },
-        "conflicts": {
-          "type": "array"
-        },
-        "source_ids": {
-          "type": "array"
-        },
-        "missing_evidence": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "brief",
-        "claims",
-        "conflicts",
-        "source_ids",
-        "missing_evidence"
-      ]
-    },
-    "strategy": {
-      "title": "strategy",
-      "type": "object",
-      "properties": {
-        "ideas": {
-          "type": "array"
-        },
-        "selected": {
-          "type": "object"
-        },
-        "format": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "ideas",
-        "selected",
-        "format"
-      ]
-    },
-    "hooks": {
-      "title": "hooks",
-      "type": "object",
-      "properties": {
-        "selected": {
-          "type": "object"
-        },
-        "variations": {
-          "type": "array"
-        },
-        "by_concept": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "selected",
-        "variations",
-        "by_concept"
-      ]
-    },
-    "script": {
-      "title": "script",
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "scenes": {
-          "type": "array"
-        },
-        "format": {
-          "type": "string"
-        },
-        "duration": {
-          "type": "number"
-        }
-      },
-      "required": [
-        "title",
-        "scenes",
-        "format",
-        "duration"
-      ]
-    },
-    "direction": {
-      "title": "direction",
-      "type": "object",
-      "properties": {
-        "shots": {
-          "type": "array"
-        },
-        "palette": {
-          "type": "array"
-        },
-        "storyboard": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "shots",
-        "palette",
-        "storyboard"
-      ]
-    },
-    "visuals": {
-      "title": "visuals",
-      "type": "object",
-      "properties": {
-        "scenes": {
-          "type": "array"
-        },
-        "palette": {
-          "type": "array"
-        },
-        "usage": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "scenes",
-        "palette",
-        "usage"
-      ]
-    },
-    "audio": {
-      "title": "audio",
-      "type": "object",
-      "properties": {
-        "duration": {
-          "type": "number"
-        },
-        "has_audio": {
-          "type": "boolean"
-        },
-        "used_assets": {
-          "type": "array"
-        },
-        "cues": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "duration",
-        "has_audio",
-        "used_assets",
-        "cues"
-      ]
-    },
-    "motion": {
-      "title": "motion",
-      "type": "object",
-      "properties": {
-        "scenes": {
-          "type": "array"
-        },
-        "width": {
-          "type": "integer"
-        },
-        "height": {
-          "type": "integer"
-        },
-        "fps": {
-          "type": "number"
-        },
-        "frames": {
-          "type": "integer"
-        },
-        "timeline": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "scenes",
-        "width",
-        "height",
-        "fps",
-        "frames",
-        "timeline"
-      ]
-    },
-    "captions": {
-      "title": "captions",
-      "type": "object",
-      "properties": {
-        "cues": {
-          "type": "array"
-        },
-        "srt": {
-          "type": "string"
-        },
-        "vtt": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "cues",
-        "srt",
-        "vtt"
-      ]
-    },
-    "edit": {
-      "title": "edit",
-      "type": "object",
-      "properties": {
-        "preview": {
-          "type": "string"
-        },
-        "cover": {
-          "type": "string"
-        },
-        "width": {
-          "type": "integer"
-        },
-        "height": {
-          "type": "integer"
-        },
-        "fps": {
-          "type": "number"
-        },
-        "duration": {
-          "type": "number"
-        },
-        "frames": {
-          "type": "integer"
-        },
-        "used_assets": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "preview",
-        "cover",
-        "width",
-        "height",
-        "fps",
-        "duration",
-        "frames",
-        "used_assets"
-      ]
-    },
-    "qa": {
-      "title": "qa",
-      "type": "object",
-      "properties": {
-        "passed": {
-          "type": "boolean"
-        },
-        "score": {
-          "type": "number"
-        },
-        "issues": {
-          "type": "array"
-        },
-        "report": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "passed",
-        "score",
-        "issues",
-        "report"
-      ]
-    },
-    "revision": {
-      "title": "revision",
-      "type": "object",
-      "properties": {
-        "action": {
-          "type": "string"
-        },
-        "overrides": {
-          "type": "object"
-        },
-        "changes": {
-          "type": "array"
-        }
-      },
-      "required": [
-        "action",
-        "overrides",
-        "changes"
-      ]
-    },
-    "approval": {
-      "title": "approval",
-      "type": "object",
-      "properties": {
-        "eligible": {
-          "type": "boolean"
-        },
-        "package": {
-          "type": "string"
-        },
-        "files": {
-          "type": "object"
-        },
-        "package_sha256": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "eligible",
-        "package",
-        "files",
-        "package_sha256"
-      ]
-    },
-    "export": {
-      "title": "export",
-      "type": "object",
-      "properties": {
-        "archive": {
-          "type": "string"
-        },
-        "outputs": {
-          "type": "object"
-        },
-        "decision": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "archive",
-        "outputs",
-        "decision"
-      ]
-    },
-    "performance": {
-      "title": "performance",
-      "type": "object",
-      "properties": {
-        "post_count": {
-          "type": "integer"
-        },
-        "metrics": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "post_count",
-        "metrics"
-      ]
+      }
     }
   }
 }

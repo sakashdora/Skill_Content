@@ -4,6 +4,4 @@ __pycache__/
 .venv/
 projects/
 .studio/
-/examples/*/work/
-/examples/*/exports/
-/content-studio.zip
+/examples/*/plans/

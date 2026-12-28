@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from studio.creative import run
+from studio import creative, intelligence
 from studio.intelligence import read_feed
 
 
@@ -16,28 +16,35 @@ class CreativeStages(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "inputs").mkdir()
         self.cfg = {"topic": "Editing a field recording", "duration": 18, "brand_colors": ["#142638"]}
-        self.results = {"assets": {"items": []}}
+        self.results = {}
 
     def put(self, name, data):
         (self.root / "inputs" / (name + ".json")).write_text(json.dumps(data))
 
     def stages(self, *names):
+        stages = {
+            "profile": lambda: intelligence.profile(self.root, self.cfg),
+            "research": lambda: intelligence.research(self.root, self.cfg),
+            "expertise": lambda: intelligence.expertise(self.root, self.results),
+            "performance": lambda: intelligence.performance(self.root, self.results),
+            "strategy": lambda: creative.strategy(self.cfg, self.results),
+            "hooks": lambda: creative.hooks(self.results),
+            "script": lambda: creative.script(self.cfg, self.results),
+        }
         for name in names:
-            self.results[name] = run(name, self.root, self.cfg, self.results, self.root / "work" / name)
+            self.results[name] = stages[name]()
         return self.results[names[-1]]
 
-    def test_evidence_to_shots(self):
+    def test_evidence_to_script(self):
         self.put("sources", [{"id": "manual", "title": "Workshop notes", "notes": "Field recording edit log."}])
         self.put("profile", {"bio": "Workshop facilitator", "audience": "sound editors",
                              "posts": [{"views": 18}, {"views": 90}, {"views": 14}]})
         self.put("brief", {"claims": [{"id": "test", "text": "Our first take had a clipped ending.", "source_ids": ["manual"]}],
                            "steps": [{"text": "Listen to the tail", "spoken": "Listen to the tail of our first take."}]})
-        self.stages("profile", "research", "expertise", "strategy", "hooks", "script", "direction")
+        self.stages("profile", "research", "expertise", "strategy", "hooks", "script")
         self.assertEqual(self.results["script"]["source_ids"], ["manual"])
         self.assertEqual(self.results["script"]["scenes"][-1]["end"], 18)
-        self.assertEqual(self.results["direction"]["palette"], self.cfg["brand_colors"])
         self.assertEqual(self.results["profile"]["observations"]["views_comparison"]["highest"]["views"], 90)
-        self.assertTrue((self.root / self.results["script"]["artifact"]).is_file())
         self.assertEqual(len(self.results["hooks"]["by_concept"]), 3)
 
     def test_evidence_block(self):
@@ -64,15 +71,6 @@ class CreativeStages(unittest.TestCase):
         self.assertEqual(self.results["script"]["source_ids"], ["log"])
         self.assertEqual(self.results["script"]["hashtags"], ["#SoundEditing", "#RoomTone"])
 
-    def test_edit_only_timing(self):
-        self.cfg["mode"] = "edit-only"
-        self.put("script", {"title": "Audio edit", "duration": 9, "scenes": [{"spoken": "Start here", "start": 1, "end": 5}]})
-        script = self.stages("research", "expertise", "script")
-        self.assertEqual((script["duration"], script["scenes"][0]["start"]), (9, 1))
-        self.put("script", {"scenes": [{"spoken": "Start here", "start": 5, "end": 4}]})
-        with self.assertRaisesRegex(ValueError, "timestamps"):
-            self.stages("script")
-
     def test_performance_retains_denominators(self):
         self.put("performance", [{"hook_category": k, "views": v} for k, v in
                                  [("a", 10), ("a", 30), ("b", 5), ("b", 6)]])
@@ -91,16 +89,6 @@ class CreativeStages(unittest.TestCase):
         self.assertEqual(report["post_count"], 2)
         self.assertEqual(report["brand"]["creator"], "Mica")
         self.assertIn("channel_id=UC", reader.call_args.args[0])
-
-    def test_audio_first_preserves_gaps(self):
-        self.cfg["mode"] = "audio-first"
-        self.results["assets"]["items"] = [{"kind": "voice", "authorized": True, "path": "raw/audio/original.wav",
-                                           "metadata": {"format": {"duration": "15.0"}},
-                                           "transcript": [{"text": "Hello", "start": 2, "end": 4},
-                                                          {"text": "Again", "start": 10, "end": 11}]}]
-        script = self.stages("profile", "research", "expertise", "strategy", "hooks", "script")
-        self.assertEqual(script["duration"], 15)
-        self.assertEqual(script["scenes"][1]["start"], 10)
 
     @patch("studio.intelligence.build_opener")
     def test_feed_headlines_remain_discovery(self, opener):

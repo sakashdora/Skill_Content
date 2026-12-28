@@ -1,23 +1,14 @@
 """Evidence-led creative stages. Inputs and returned artifacts use project-relative paths."""
 import math
 import re
-import shutil
-import subprocess
-from collections import Counter
-
-from .intelligence import document, expertise, number, performance, profile, research, table
-from .storage import inside, write
+from .intelligence import number, table
 
 
-def content_format(cfg, brief, items):
+def content_format(cfg, brief):
     requested = cfg.get("format", "auto").lower()
     if requested != "auto":
         return {"static post": "static", "static-post": "static", "social media carousel": "carousel"}.get(requested, requested)
     platform = cfg.get("platform", "auto").lower()
-    if cfg.get("mode") == "audio-first" or any(a.get("kind") == "voice" and a.get("authorized") for a in items):
-        return "podcast-clip"
-    if cfg.get("mode") == "faceless":
-        return "faceless"
     if platform in ("linkedin", "pinterest") and len(brief.get("steps", [])) > 1:
         return "carousel"
     if platform == "youtube":
@@ -32,20 +23,16 @@ def content_format(cfg, brief, items):
 def strategy(cfg, inputs):
     brief = inputs["expertise"]["brief"]
     brand = inputs["profile"]["brand"]
-    items = inputs.get("assets", {}).get("items", [])
     topic = brief.get("topic") or cfg.get("topic") or cfg.get("niche")
     if not topic:
         topic = brief.get("title") or next(iter(brand.get("pillars", [])), None)
     if not isinstance(topic, str) or not topic.strip():
-        if cfg.get("mode") in ("audio-first", "edit-only"):
-            topic = cfg.get("creator", "Production")
-        else:
-            raise ValueError("Set topic in project.json or inputs/brief.json to plan this production")
+        raise ValueError("Supply a topic or content pillar for the plan")
     topic = topic.strip()
     steps = table(brief.get("steps", []), "steps")
     claims = inputs["expertise"]["claims"]
     audience = brief.get("audience") or brand.get("audience") or cfg.get("audience") or "interested newcomers"
-    fmt = content_format(cfg, brief, items)
+    fmt = content_format(cfg, brief)
     objective = brief.get("objective") or cfg.get("objective") or "educate"
     candidates = [
         ("walkthrough", brief.get("title") or f"{topic}: a walkthrough", "Show the work in sequence.",
@@ -68,8 +55,7 @@ def strategy(cfg, inputs):
                       "angle": angle, "duration": cfg.get("duration", 20), "hook_strategy": hook,
                       "structure": style, "visual_direction": brief.get("visual_direction", "One idea per scene"),
                       "cta": brief.get("cta") or brand.get("cta") or f"What would you try first?",
-                      "assets": [a["path"] for a in items if a.get("authorized")][:10],
-                      "complexity": "medium" if len(steps) > 4 or items else "low", "scores": scores,
+                      "complexity": "medium" if len(steps) > 4 else "low", "scores": scores,
                       "score": sum(scores.values())})
     plans.sort(key=lambda p: -p["score"])
     return {"ideas": plans, "selected": plans[0], "format": fmt,
@@ -99,7 +85,7 @@ def hooks(inputs):
         variants = []
         for h in table(brief.get("hooks", []), "hooks"):
             if h.get("category") not in HOOKS or not h.get("line") or not h.get("payoff"):
-                raise ValueError("Custom hooks need category, line, and payoff; see docs/creative.md")
+                raise ValueError("Custom hooks need category, line, and payoff; see skills/content-hooks/SKILL.md")
             variants.append((h["category"], h["line"], h["payoff"], True))
         variants.extend((*h, False) for h in choices)
         results = []
@@ -126,67 +112,28 @@ def timed(rows, total):
     return result
 
 
-def audio_script(inputs, cfg):
-    voices = [item for item in inputs.get("assets", {}).get("items", [])
-              if item.get("authorized") and item.get("role") != "references" and
-              (item.get("kind") == "voice" or
-               (item.get("kind") == "video" and item.get("transcript") and
-                any(s.get("codec_type") == "audio" for s in item.get("metadata", {}).get("streams", []))))]
-    if cfg.get("voice_file"):
-        voices = [v for v in voices if v["path"] == cfg["voice_file"]]
-    if len(voices) != 1:
-        raise ValueError("Audio-first requires one authorized recording; set voice_file when several are available")
-    voice = voices[0]
-    segments = voice.get("transcript") or []
-    if not segments:
-        raise ValueError("Supply timed transcript segments beside the selected voice recording")
-    total = float(voice["metadata"]["format"]["duration"])
-    return [{"start": s["start"], "end": s["end"], "spoken": s["text"], "text": s["text"],
-             "words": s.get("words", [])} for s in segments], total
-
-
-def script(project, cfg, inputs):
+def script(cfg, inputs):
     knowledge = inputs["expertise"]
     brief = knowledge["brief"]
-    if cfg.get("mode") == "edit-only":
-        plan = {"duration": cfg.get("duration", 20), "title": brief.get("title") or cfg.get("topic") or "Edited production",
-                "format": content_format(cfg, brief, inputs.get("assets", {}).get("items", [])), "cta": brief.get("cta", "")}
-    else:
-        plan = inputs["strategy"]["selected"]
+    plan = inputs["strategy"]["selected"]
+    title = plan["title"]
     claims = {c["id"]: c for c in knowledge.get("claims", [])}
     total = float(plan["duration"])
-    supplied = document(project, "script", None)
-    title = supplied.get("title", plan["title"]) if isinstance(supplied, dict) else plan["title"]
-    if cfg.get("mode") == "audio-first":
-        rows, total = audio_script(inputs, cfg)
-    elif supplied is not None:
-        rows = table(supplied, "scenes")
-        if rows and all("start" in s and "end" in s for s in rows):
-            total = float(supplied.get("duration", rows[-1]["end"]) if isinstance(supplied, dict) else rows[-1]["end"])
-        elif any("start" in s or "end" in s for s in rows):
-            raise ValueError("Provide both timestamps for every scene, or omit them throughout")
-        else:
-            rows = timed(rows, total)
-    else:
-        if cfg.get("mode") == "edit-only":
-            raise ValueError("Edit-only mode requires inputs/script.json")
-        if not str(cfg.get("language", "en")).lower().startswith("en"):
-            raise ValueError("Provide a script in the configured language or configure a script provider")
-        hook = inputs["hooks"]["selected"]
-        rows = [{"spoken": hook["line"], "text": brief.get("opening_text", hook["line"]), "role": "hook"}]
-        if brief.get("problem"):
-            rows.append({"spoken": brief["problem"], "role": "context"})
-        rows.extend({**step, "role": "demonstration"} for step in table(brief.get("steps", []), "steps"))
-        used = {c for row in rows for c in row.get("claim_ids", [])}
-        rows.extend({"spoken": c["text"], "claim_ids": [c["id"]], "role": "evidence"}
-                    for c in claims.values() if c["id"] not in used)
-        if not claims and not brief.get("steps"):
-            rows.extend([{"spoken": f"Write down one question about {plan['topic']} that matters to you.", "role": "prompt"},
-                         {"spoken": "What evidence would help you answer it?", "role": "reflection"}])
-        if brief.get("payoff"):
-            rows.append({"spoken": brief["payoff"], "role": "payoff"})
-        rows.append({"spoken": plan["cta"], "role": "cta"})
-        rows = timed(rows, total)
+    hook = inputs["hooks"]["selected"]
+    rows = [{"spoken": hook["line"], "text": brief.get("opening_text", hook["line"]), "role": "hook"}]
+    if brief.get("problem"):
+        rows.append({"spoken": brief["problem"], "role": "context"})
+    rows.extend({**step, "role": "demonstration"} for step in table(brief.get("steps", []), "steps"))
+    used = {c for row in rows for c in row.get("claim_ids", [])}
+    rows.extend({"spoken": c["text"], "claim_ids": [c["id"]], "role": "evidence"}
+                for c in claims.values() if c["id"] not in used)
+    if not claims and not brief.get("steps"):
+        rows.extend([{"spoken": f"Write down one question about {plan['topic']} that matters to you.", "role": "prompt"},
+                     {"spoken": "What evidence would help you answer it?", "role": "reflection"}])
+    if brief.get("payoff"):
+        rows.append({"spoken": brief["payoff"], "role": "payoff"})
+    rows.append({"spoken": plan["cta"], "role": "cta"})
+    rows = timed(rows, total)
     if not rows or not math.isfinite(total) or total <= 0:
         raise ValueError("Production script needs scenes and a positive finite duration")
     scenes, previous, warnings = [], 0.0, []
@@ -230,56 +177,3 @@ def script(project, cfg, inputs):
             "hashtags": hashtags[:8],
             "scenes": scenes, "warnings": warnings, "caption": brief.get("caption", f"{title}. {plan['cta']}"),
             "source_ids": sorted({s for sc in scenes for s in sc["source_ids"]})}
-
-
-def reference_inventory(project, cfg):
-    base = inside(project, cfg.get("folders", {}).get("references", "references"))
-    rows, sampled = [], Counter()
-    for path in sorted(base.rglob("*")) if base.is_dir() else []:
-        if not path.is_file():
-            continue
-        relative = path.relative_to(project).as_posix()
-        inside(project, relative)
-        row = {"path": relative, "bytes": path.stat().st_size, "kind": path.suffix.lower(), "analysis": "inventory only"}
-        if path.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4", ".mov") and shutil.which("ffmpeg"):
-            args = ["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(path),
-                    "-frames:v", "1", "-vf", "scale=32:32", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"]
-            try:
-                frame = subprocess.run(args, capture_output=True, timeout=10, check=True).stdout
-                for r, g, b in zip(frame[::3], frame[1::3], frame[2::3]):
-                    sampled[(r // 32 * 32, g // 32 * 32, b // 32 * 32)] += 1
-                row["analysis"] = "first-frame palette sampled" if frame else "empty frame"
-            except (subprocess.SubprocessError, OSError):
-                row["analysis"] = "could not decode frame"
-        rows.append(row)
-    return rows, ["#%02X%02X%02X" % rgb for rgb, count in sampled.most_common(5)]
-
-
-def direction(project, cfg, inputs):
-    refs, palette_samples = reference_inventory(project, cfg)
-    notes = document(project, "direction", {})
-    if not isinstance(notes, dict):
-        raise ValueError("inputs/direction.json must be an object")
-    brand = inputs["profile"]["brand"]
-    palette = notes.get("colors") or brand.get("colors") or cfg.get("brand_colors") or palette_samples or ["#17283C", "#F5CB70", "#F6F4ED"]
-    if not isinstance(palette, list) or not palette or any(not isinstance(c, str) or not re.fullmatch(r"#[a-fA-F0-9]{6}", c) for c in palette):
-        raise ValueError("Direction colors must be an array of #RRGGBB strings")
-    shots = [{k: s[k] for k in ("number", "start", "end", "text", "visual", "camera", "motion", "transition", "b_roll")}
-             for s in inputs["script"]["scenes"]]
-    return {"shots": shots, "storyboard": [{"frame": s["number"], "composition": s["visual"], "overlay": s["text"]} for s in shots],
-            "palette": palette, "reference_palette": palette_samples, "references": refs,
-            "guide": {"typography": notes.get("typography", cfg.get("font", "high-contrast sans serif")),
-                      "pacing": notes.get("pacing", "Hold each idea through its cue"),
-                      "composition": notes.get("composition", "Frame a single subject and reserve a clear caption area"),
-                      "sound": notes.get("sound", "Give speech priority")}, "asset_requirements": [s["b_roll"] for s in shots if s["b_roll"]]}
-
-
-def run(stage, project, config, inputs, out):
-    handlers = {"profile": lambda: profile(project, config), "research": lambda: research(project, config),
-                "expertise": lambda: expertise(project, inputs), "strategy": lambda: strategy(config, inputs),
-                "hooks": lambda: hooks(inputs), "script": lambda: script(project, config, inputs),
-                "direction": lambda: direction(project, config, inputs), "performance": lambda: performance(project, inputs)}
-    result = handlers[stage]()
-    file = out / f"{stage}.json"
-    write(file, result)
-    return {**result, "artifact": file.relative_to(project).as_posix()}

@@ -1,20 +1,14 @@
 ---
 name: content-orchestrator
-description: Coordinate local content production, versioned checkpoints and human decisions.
+description: Coordinate an editorial team to research day-wise topics and deliver finished scripts, style briefs, captions and tags.
 ---
 
 # Orchestrator
 
-Initialize a project, run production and follow the returned status to the next human decision. Resume failed stages after correcting their inputs.
+Start with the creator’s existing posts, audience, platform, language, tone, content pillars, topics to avoid and requested day count. Reuse supplied preferences. Default to two days when the user says Day 1 and Day 2. Use the seven specialist instructions in the sibling skill folders. Independent research and reference review can run concurrently. When separate agents are available, assign them those roles; a single assistant can perform the same handoffs.
 
-## Execution
+Find distinct topics before scripting. Use live browsing when freshness matters and open primary sources. Research each selected topic individually. Record title, URL or first-party identifier, date, a precise evidence note and source ID in inputs/sources.json. Match examples to the audience. If essential evidence is inaccessible, use a supported angle or ask for the material.
 
-From the repository root, run `python content.py produce examples/workshop`. Replace `examples/workshop` with the creator's project directory. The CLI resolves dependencies and reads project.json. Dependencies are the initialized project and its authorized inputs. Configuration and inputs used here include mode, budget_usd, max_revisions.
+The reference analyst reviews supplied videos, records observations with timestamps, and gives the writer an original treatment. The writer and copy editor then complete each topic card in inputs/topics.json in the creator’s language. Use the example project for the exact data shape. Each card needs topic, pillar, source_ids when factual, at least two hooks with category/line/payoff, steps with spoken/text/visual, a concrete CTA, caption, hashtag_topics, storyline and visual_direction. Confirm the chosen hook’s promise is delivered. Read the spoken copy aloud against target duration and trim it if necessary.
 
-## Output and validation
-
-The command returns structured JSON. Consult [the manifest](manifest.json) for required output fields. The checkpoint records the stage directory and SHA-256 digest of every emitted file. In a fresh project, resolve a reported input or media failure and use the same command to resume. Inspect the latest event with `python content.py status examples/workshop`.
-
-## Tools and tests
-
-Use Python 3.11+ and FFmpeg with ffprobe for the full demonstration. Read [the operating guide](../../README.md) and [the stage reference](../../docs/architecture.md) for stage-specific requirements. Run `python -m unittest discover -s tests -p test_runtime.py -v` to exercise this skill's contract against real demo inputs.
+Run `python content.py plan PROJECT --days N`, inspect the actual calendar, and return the Markdown path and a short day-by-day index. If the creator asks for the next daily installment, run `python content.py next PROJECT`. Keep the delivered output to text. This skill ends with the posting message; it never renders, exports, uploads, or posts media.

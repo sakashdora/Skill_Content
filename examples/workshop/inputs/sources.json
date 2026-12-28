@@ -1,8 +1,15 @@
 [
   {
     "id": "original-study",
-    "title": "One harbor, two frames — original workshop illustration",
-    "notes": "The wide and cropped harbor compositions in raw/footage were drawn for this exercise. The instructions describe an original creative activity.",
+    "title": "Field Notes harbor composition study",
+    "path": "inputs/brief.json",
+    "notes": "The workshop brief describes two framings of the same harbor: a wide shoreline view and a tighter crop around the sail.",
+    "confidence": "first-party creative material"
+  },
+  {
+    "id": "thumbnail-exercise",
+    "title": "Field Notes two-box thumbnail exercise",
+    "notes": "Original workshop exercise. Draw one contour and one shadow of the same object, then compare them at arm’s length.",
     "confidence": "first-party creative material"
   }
 ]

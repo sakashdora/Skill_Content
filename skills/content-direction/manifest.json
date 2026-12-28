@@ -1,36 +1,8 @@
 {
   "name": "content-direction",
-  "description": "Translate the script and reference materials into a storyboard and shot list.",
-  "stage": "direction",
+  "description": "Study authorized reference videos and propose original design and style.",
   "dependencies": [
-    "script",
-    "profile",
-    "assets"
+    "strategy"
   ],
-  "settings": [
-    "folders.references",
-    "font",
-    "brand_colors"
-  ],
-  "command": "python content.py skill examples/workshop direction",
-  "output_schema": {
-    "title": "direction",
-    "type": "object",
-    "properties": {
-      "shots": {
-        "type": "array"
-      },
-      "palette": {
-        "type": "array"
-      },
-      "storyboard": {
-        "type": "array"
-      }
-    },
-    "required": [
-      "shots",
-      "palette",
-      "storyboard"
-    ]
-  }
+  "instructions": "content-direction/SKILL.md"
 }

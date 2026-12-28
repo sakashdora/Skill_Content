@@ -1,24 +1,14 @@
 {
   "name": "content-orchestrator",
-  "description": "Coordinate local content production, versioned checkpoints and human decisions.",
-  "stage": "orchestrator",
-  "dependencies": [],
-  "settings": [
-    "mode",
-    "budget_usd",
-    "max_revisions"
+  "description": "Coordinate a day-wise research and script calendar.",
+  "dependencies": [
+    "profile",
+    "research",
+    "strategy",
+    "hooks",
+    "script",
+    "direction",
+    "copy"
   ],
-  "command": "python content.py produce examples/workshop",
-  "output_schema": {
-    "title": "Review status",
-    "type": "object",
-    "properties": {
-      "status": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "status"
-    ]
-  }
+  "instructions": "content-orchestrator/SKILL.md"
 }

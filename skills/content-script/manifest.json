@@ -1,42 +1,9 @@
 {
   "name": "content-script",
-  "description": "Write or import a timed production script with evidence and visual instructions.",
-  "stage": "script",
+  "description": "Write the complete speakable script and scene-by-scene storyline.",
   "dependencies": [
     "hooks",
-    "strategy",
-    "expertise",
-    "assets"
+    "research"
   ],
-  "settings": [
-    "language",
-    "duration",
-    "mode",
-    "providers.script"
-  ],
-  "command": "python content.py skill examples/workshop script",
-  "output_schema": {
-    "title": "script",
-    "type": "object",
-    "properties": {
-      "title": {
-        "type": "string"
-      },
-      "scenes": {
-        "type": "array"
-      },
-      "format": {
-        "type": "string"
-      },
-      "duration": {
-        "type": "number"
-      }
-    },
-    "required": [
-      "title",
-      "scenes",
-      "format",
-      "duration"
-    ]
-  }
+  "instructions": "content-script/SKILL.md"
 }

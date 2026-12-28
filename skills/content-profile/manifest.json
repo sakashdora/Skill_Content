@@ -1,26 +1,6 @@
 {
   "name": "content-profile",
-  "description": "Extract creator observations, audience signals and unknowns from authorized channel data.",
-  "stage": "profile",
+  "description": "Identify audience, tone, languages, recurring pillars and exclusions.",
   "dependencies": [],
-  "settings": [
-    "profile_url",
-    "profile_feed",
-    "creator",
-    "niche",
-    "audience"
-  ],
-  "command": "python content.py skill examples/workshop profile",
-  "output_schema": {
-    "title": "profile",
-    "type": "object",
-    "properties": {
-      "brand": {
-        "type": "object"
-      }
-    },
-    "required": [
-      "brand"
-    ]
-  }
+  "instructions": "content-profile/SKILL.md"
 }
