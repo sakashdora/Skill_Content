@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .env
+.env.*
 .venv/
 projects/
 .studio/
+*.local.json
+creator-profile.json
 /examples/*/plans/

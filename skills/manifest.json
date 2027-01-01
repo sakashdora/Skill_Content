@@ -21,7 +21,7 @@
   },
   "research": {
     "name": "content-research",
-    "description": "Find topic-specific evidence and audience questions.",
+    "description": "Research trending tech, AI creation and prompts, tech stacks, government regulations, cyber fraud, and audience questions with primary evidence.",
     "dependencies": [
       "profile"
     ],
